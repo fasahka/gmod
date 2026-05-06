@@ -466,7 +466,13 @@ local function createShopTab(parent, p, categories)
                 end
 
                 item.DoClick = function()
-                    cmd.Run(ent.cmd or ent.command or '')
+                    if ent.ammoType then
+                        cmd.Run('buyammo', ent.ammoType)
+                    elseif ent.shipmodel then
+                        cmd.Run('buyshipment', ent.name)
+                    else
+                        LocalPlayer():ConCommand(ent.cmd)
+                    end
                     NewClose(fr)
                 end
             end
