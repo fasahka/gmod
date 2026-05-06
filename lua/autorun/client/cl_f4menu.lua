@@ -430,8 +430,9 @@ local function createShopTab(parent, p, categories)
         local items = categories[catname]
         if items then
             for _, ent in pairs(items) do
-                local item = grid:Add('Panel')
+                local item = grid:Add('DButton')
                 item:SetSize(s(220), s(185))
+                item:SetText('')
                 item.Paint = function(self, w, h)
                     DrawRoundedBox(6, 0, 0, w, h, col.itembg)
                 end
@@ -441,6 +442,8 @@ local function createShopTab(parent, p, categories)
                     local model_panel = item:Add('DModelPanel')
                     model_panel:Dock(FILL)
                     model_panel:SetModel(mdl)
+                    model_panel:SetMouseInputEnabled(false)
+                    model_panel:SetCursor('arrow')
 
                     local tempEnt = ClientsideModel('models/error.mdl')
                     tempEnt:SetModel(mdl)
@@ -460,11 +463,17 @@ local function createShopTab(parent, p, categories)
                         draw.SimpleText(rp.FormatMoney(ent.price + tax), 'MKfont.14', s(5), h - s(38), col.green, 0, 0)
                         draw.SimpleText(ent.name or '', 'MKfont.14', s(5), h - s(18), col.white, 0, 0)
                     end
+                end
 
-                    model_panel.OnMousePressed = function()
-                        cmd.Run(ent.cmd or ent.command or '')
-                        NewClose(fr)
+                item.DoClick = function()
+                    if ent.ammoType then
+                        cmd.Run('buyammo', ent.ammoType)
+                    elseif ent.shipmodel then
+                        cmd.Run('buyshipment', ent.name)
+                    else
+                        LocalPlayer():ConCommand(ent.cmd)
                     end
+                    NewClose(fr)
                 end
             end
         end
