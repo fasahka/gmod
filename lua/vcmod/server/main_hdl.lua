@@ -8,7 +8,7 @@
 
 concommand.Add("VC_Dev_Respawn_Vehicle", function(ply, cmd, arg)
 	local ent = VC.GetVehicle(ply)
-	if arg[1] and game.SinglePlayer() and IsValid(ent) and !ent.VC_ExtraSeat and !ent.VC_IsAirboat then
+	if arg[1] and IsValid(ent) and !ent.VC_ExtraSeat and !ent.VC_IsAirboat then
 	local SVh = ents.Create(ent:GetClass())
 	SVh:SetModel(ent:GetModel())
 	local KVal = ent:GetKeyValues()
@@ -43,7 +43,7 @@ util.AddNetworkString("VC_Dev_Script_Handling")
 
 concommand.Add("VC_Dev_Handl_Get_Script", function(ply, cmd, arg)
 local ent = VC.GetVehicle(ply)
-	if game.SinglePlayer() and IsValid(ent) then
+	if IsValid(ent) then
 	local KVal = ent:GetKeyValues() local VSrpt = KVal.VehicleScript
 	if !file.Exists(VSrpt, "GAME") then VCMsg("Error: vehicles handling not found, respawn the car.") return end
 	if VSrpt then net.Start("VC_Dev_Script_Handling") net.WriteString(VSrpt) if arg[1] then net.WriteInt(tonumber(arg[1]), 4) end net.Send(ply) end

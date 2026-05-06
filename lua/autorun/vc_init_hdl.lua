@@ -15,8 +15,7 @@ vcmod_hdl = true
 -- Start the loading process
 include("vcmod/init.lua")
 
-// Handling Editor is SinglePlayer only
-if !game.SinglePlayer() then VCPrint("Handling editor does not work on Multiplayer, stopping.") return end
+// Handling Editor works in both SinglePlayer and Multiplayer
 
 // Create some the Context menu
 if CLIENT then

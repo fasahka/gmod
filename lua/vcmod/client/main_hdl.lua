@@ -481,7 +481,7 @@ local function BuildMenu(Pnl, Height)
 			return string.Implode("\n", STbl)
 		end
 
-		if game.SinglePlayer() then
+		do
 			El_Load.DoClick = function() local ent = VC.GetVehicle(ply) if !IsValid(VC.GetVehicle(ply)) then VCPopup("Look at a vehicle or be inside of one first.", "cross") return end RunConsoleCommand("VC_Dev_Handl_Get_Script") end
 
 
@@ -491,14 +491,14 @@ local function BuildMenu(Pnl, Height)
 			El_Load.DoRightClick = function()
 				local ent = VC.GetVehicle(ply) if !IsValid(VC.GetVehicle(ply)) then VCPopup("Look at a vehicle or be inside of one first.", "cross") return end
 				local DDM = VC.DermaMenu("Import")
-				DDM:AddButton(VC.Lng("Everything"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 7) end end):SetImage("icon16/key.png")
+				DDM:AddButton(VC.Lng("Everything"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 7) end end):SetImage("icon16/key.png")
 				DDM:AddSpacer()
-				DDM:AddButton(VC.Lng("Body"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 1) end end):SetImage("icon16/car.png")
-				DDM:AddButton(VC.Lng("Engine"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 2) end end):SetImage("icon16/cog.png")
-				DDM:AddButton(VC.Lng("Steering"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 3) end end):SetImage("icon16/arrow_rotate_clockwise.png")
-				DDM:AddButton(VC.Lng("FrontAxle"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 4) end end):SetImage("icon16/arrow_up.png")
-				DDM:AddButton(VC.Lng("RearAxle"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 5) end end):SetImage("icon16/arrow_down.png")
-				DDM:AddButton(VC.Lng("Sound"), function() if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() then RunConsoleCommand("VC_Dev_Handl_Get_Script", 6) end end):SetImage("icon16/sound.png")
+				DDM:AddButton(VC.Lng("Body"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 1) end end):SetImage("icon16/car.png")
+				DDM:AddButton(VC.Lng("Engine"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 2) end end):SetImage("icon16/cog.png")
+				DDM:AddButton(VC.Lng("Steering"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 3) end end):SetImage("icon16/arrow_rotate_clockwise.png")
+				DDM:AddButton(VC.Lng("FrontAxle"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 4) end end):SetImage("icon16/arrow_up.png")
+				DDM:AddButton(VC.Lng("RearAxle"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 5) end end):SetImage("icon16/arrow_down.png")
+				DDM:AddButton(VC.Lng("Sound"), function() if IsValid(VC.GetVehicle(ply)) then RunConsoleCommand("VC_Dev_Handl_Get_Script", 6) end end):SetImage("icon16/sound.png")
 				DDM:Open()
 			end
 		end
@@ -578,7 +578,7 @@ local function BuildMenu(Pnl, Height)
 				ISM:AddButton(VC.Lng("Everything"), function() local LVl = "Data/vcmod/handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Everything") end end):SetImage("icon16/key.png")
 				ISM:AddSpacer()
 				ISM:AddButton(VC.Lng("Body"), function() local LVl = "Data/vcmod/handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Body") end end):SetImage("icon16/car.png")
-				ISM:AddButton(VC.Lng("Engine"), function() local LVl = "VData/ehController/Handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Engine") end end):SetImage("icon16/cog.png")
+				ISM:AddButton(VC.Lng("Engine"), function() local LVl = "Data/vcmod/handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Engine") end end):SetImage("icon16/cog.png")
 				ISM:AddButton(VC.Lng("Steering"), function() local LVl = "Data/vcmod/handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Steering") end end):SetImage("icon16/arrow_rotate_clockwise.png")
 				ISM:AddButton(VC.Lng("FrontAxle"), function() local LVl = "Data/vcmod/handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Front Axle") end end):SetImage("icon16/arrow_up.png")
 				ISM:AddButton(VC.Lng("RearAxle"), function() local LVl = "Data/vcmod/handling/"..SLst:GetLine(ln):GetValue(1)..".txt" if file.Exists(LVl, "GAME") then Import_Handling(LVl, "Rear Axle") end end):SetImage("icon16/arrow_down.png")
@@ -604,12 +604,12 @@ local function BuildMenu(Pnl, Height)
 
 		local TSFC = 0
 		Pnl.Think = function()
-		if LocalPlayer().VC_Dev_RVWCS then if IsValid(VC.GetVehicle(ply)) and game.SinglePlayer() and CurTime() >= RsDel and STN:GetValue() != "" then TSFC = TSFC+1 local SNm = STN:GetValue() SNm = SNm.."_vc"..TSFC file.Write("vcmod/handling/temp/"..SNm..".txt", Export_Handling()) RunConsoleCommand("VC_Dev_Respawn_Vehicle", SNm) RsDel = CurTime()+ 0.2 end LocalPlayer().VC_Dev_RVWCS = nil end
+		if LocalPlayer().VC_Dev_RVWCS then if IsValid(VC.GetVehicle(ply)) and CurTime() >= RsDel and STN:GetValue() != "" then TSFC = TSFC+1 local SNm = STN:GetValue() SNm = SNm.."_vc"..TSFC file.Write("vcmod/handling/temp/"..SNm..".txt", Export_Handling()) RunConsoleCommand("VC_Dev_Respawn_Vehicle", SNm) RsDel = CurTime()+ 0.2 end LocalPlayer().VC_Dev_RVWCS = nil end
 		if LocalPlayer().VC_Dev_Scrpt then Import_Handling(LocalPlayer().VC_Dev_Scrpt.Script, LocalPlayer().VC_Dev_Scrpt.Type) LocalPlayer().VC_Dev_Scrpt = nil end
 		local PWth = Pnl_Left:GetWide()-81
 	end
 end
-if game.SinglePlayer() then VC.Menu_Items_P.Handling = {"Handling", BuildMenu} end
+VC.Menu_Items_P.Handling = {"Handling", BuildMenu}
 
 net.Receive("VC_Dev_Script_Handling", function() local scr = net.ReadString() local Type = net.ReadInt(4) LocalPlayer().VC_Dev_Scrpt = {} LocalPlayer().VC_Dev_Scrpt.Script = scr if Type and Type != 0 then LocalPlayer().VC_Dev_Scrpt.Type = Type end end)
 
